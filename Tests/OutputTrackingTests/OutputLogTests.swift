@@ -34,6 +34,20 @@ final class OutputLogTests: Sendable {
         #expect(sut.data.count == 0)
     }
 
+    @Test("Concurrent adds keep every entry")
+    func concurrentAdds() async {
+        let log = sut
+        let addCount = 20
+
+        await withTaskGroup(of: Void.self) { group in
+            for i in 0..<addCount {
+                group.addTask { log.add(i) }
+            }
+        }
+
+        #expect(log.data.count == addCount)
+    }
+
     @Test("Stop removes log from registry")
     func stop_removesLog() async {
         sut.add("Test Data")
