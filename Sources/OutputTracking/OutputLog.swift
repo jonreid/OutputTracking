@@ -18,7 +18,7 @@ public final class OutputLog: @unchecked Sendable {
     }
     
     public var data: [Any] {
-        output
+        lock.withLock { output }
     }
     
     public func clear() {
