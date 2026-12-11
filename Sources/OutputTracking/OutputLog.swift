@@ -22,7 +22,7 @@ public final class OutputLog: @unchecked Sendable {
     }
     
     public func clear() {
-        output.removeAll()
+        lock.withLock { output.removeAll() }
     }
     
     public func stop() async {
