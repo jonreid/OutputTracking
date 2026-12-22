@@ -89,7 +89,7 @@ A collection that captures tracked data. Each log receives all data broadcast by
 Add to your Package.swift dependencies:
 
 ```swift
-.package(url: "https://github.com/jonreid/OutputTracking.git", from: "1.0.0")
+.package(url: "https://github.com/jonreid/OutputTracking.git", from: "2.0.0")
 ```
 
 Then add `"OutputTracking"` to your _production code_ dependencies, not your test dependencies.
