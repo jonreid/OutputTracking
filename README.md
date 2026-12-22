@@ -75,7 +75,7 @@ A thread-safe class that manages multiple output logs and broadcasts data to all
 
 ### OutputLog
 
-A collection that captures tracked data. Each log receives all data broadcast by its registry.
+A thread-safe collection that captures tracked data. Each log receives all data broadcast by its registry. Call `clear()` to discard captured data, or `stop()` to stop receiving more.
 
 ### Usage Pattern
 
