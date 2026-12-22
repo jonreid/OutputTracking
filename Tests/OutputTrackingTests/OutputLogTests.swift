@@ -5,7 +5,6 @@
 @testable import OutputTracking
 import Testing
 
-/// Lowest count that reliably fails without locking.
 private let concurrentAddCount = 20
 
 @Suite("Output Log Tests")
