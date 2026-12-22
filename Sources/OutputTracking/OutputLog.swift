@@ -25,7 +25,7 @@ public final class OutputLog: @unchecked Sendable {
         lock.withLock { output.removeAll() }
     }
     
-    public func stop() async {
-        await outputRegistry?.remove(self)
+    public func stop() {
+        outputRegistry?.remove(self)
     }
 }

@@ -78,12 +78,12 @@ final class OutputLogTests: Sendable {
     }
 
     @Test("Stop removes log from registry")
-    func stop_removesLog() async {
+    func stop_removesLog() {
         sut.add("Test Data")
-        #expect(await outputRegistry.logs.count == 1, "Precondition")
+        #expect(outputRegistry.logs.count == 1, "Precondition")
 
-        await sut.stop()
+        sut.stop()
 
-        #expect(await outputRegistry.logs.count == 0)
+        #expect(outputRegistry.logs.count == 0)
     }
 }
