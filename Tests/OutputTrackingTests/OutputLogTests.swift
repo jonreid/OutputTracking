@@ -5,6 +5,9 @@
 @testable import OutputTracking
 import Testing
 
+/// Lowest count that reliably fails without locking.
+private let concurrentAddCount = 20
+
 @Suite("Output Log Tests")
 @MainActor
 final class OutputLogTests: Sendable {
@@ -37,45 +40,42 @@ final class OutputLogTests: Sendable {
     @Test("Concurrent adds keep every entry")
     func concurrentAdds() async {
         let log = sut
-        let addCount = 20
 
         await withTaskGroup(of: Void.self) { group in
-            for i in 0..<addCount {
+            for i in 0..<concurrentAddCount {
                 group.addTask { log.add(i) }
             }
         }
 
-        #expect(log.data.count == addCount)
+        #expect(log.data.count == concurrentAddCount)
     }
 
     @Test("Reading during concurrent adds is race-free")
     func readingDuringConcurrentAdds() async {
         let log = sut
-        let addCount = 20
 
         await withTaskGroup(of: Void.self) { group in
-            for i in 0..<addCount {
+            for i in 0..<concurrentAddCount {
                 group.addTask { log.add(i) }
                 group.addTask { _ = log.data }
             }
         }
 
-        #expect(log.data.count == addCount)
+        #expect(log.data.count == concurrentAddCount)
     }
 
     @Test("Clearing during concurrent adds is race-free")
     func clearingDuringConcurrentAdds() async {
         let log = sut
-        let addCount = 20
 
         await withTaskGroup(of: Void.self) { group in
-            for i in 0..<addCount {
+            for i in 0..<concurrentAddCount {
                 group.addTask { log.add(i) }
                 group.addTask { log.clear() }
             }
         }
 
-        #expect(log.data.count <= addCount)
+        #expect(log.data.count <= concurrentAddCount)
     }
 
     @Test("Stop removes log from registry")
