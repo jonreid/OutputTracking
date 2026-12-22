@@ -5,7 +5,7 @@
 @testable import OutputTracking
 import Testing
 
-private let concurrentLogCount = 20
+private let concurrentCallCount = 20
 
 @MainActor
 @Suite("Output Registry Tests")
@@ -47,12 +47,12 @@ final class OutputRegistryTests: Sendable {
         let registry = OutputRegistry()
 
         await withTaskGroup(of: Void.self) { group in
-            for _ in 0..<concurrentLogCount {
+            for _ in 0..<concurrentCallCount {
                 group.addTask { _ = registry.registeredLog() }
             }
         }
 
-        #expect(registry.logs.count == concurrentLogCount)
+        #expect(registry.logs.count == concurrentCallCount)
     }
 
     @Test("Log keeps every entry while other logs register")
@@ -61,12 +61,12 @@ final class OutputRegistryTests: Sendable {
         let log = registry.registeredLog()
 
         await withTaskGroup(of: Void.self) { group in
-            for i in 0..<concurrentLogCount {
+            for i in 0..<concurrentCallCount {
                 group.addTask { _ = registry.registeredLog() }
                 group.addTask { registry.track(i) }
             }
         }
 
-        #expect(log.data.count == concurrentLogCount)
+        #expect(log.data.count == concurrentCallCount)
     }
 }
