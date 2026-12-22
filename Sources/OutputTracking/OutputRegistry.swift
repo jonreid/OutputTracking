@@ -21,6 +21,6 @@ public final class OutputRegistry: @unchecked Sendable {
     }
 
     public func remove(_ outputLog: OutputLog) {
-        logs.removeAll { $0 === outputLog }
+        lock.withLock { logs.removeAll { $0 === outputLog } }
     }
 }

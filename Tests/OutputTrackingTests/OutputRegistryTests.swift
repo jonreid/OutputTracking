@@ -69,4 +69,18 @@ final class OutputRegistryTests: Sendable {
 
         #expect(log.data.count == concurrentCallCount)
     }
+
+    @Test("Concurrent removals leave no logs")
+    func concurrentRemovals() async {
+        let registry = OutputRegistry()
+        let logs = (0..<concurrentCallCount).map { _ in registry.registeredLog() }
+
+        await withTaskGroup(of: Void.self) { group in
+            for log in logs {
+                group.addTask { registry.remove(log) }
+            }
+        }
+
+        #expect(registry.logs.count == 0)
+    }
 }
