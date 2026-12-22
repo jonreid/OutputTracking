@@ -13,8 +13,8 @@ final class OutputLogTests: Sendable {
     private let outputRegistry = OutputRegistry()
     private let sut: OutputLog
 
-    init() async {
-        sut = await outputRegistry.registeredLog()
+    init() {
+        sut = outputRegistry.registeredLog()
     }
 
     @Test("Add stores data")
