@@ -21,8 +21,8 @@ public class NetworkService {
         return NetworkService(useRealSession: false)
     }
 
-    public func trackOutput() async -> OutputLog {
-        await outputRegistry.registeredLog()
+    public func trackOutput() -> OutputLog {
+        outputRegistry.registeredLog()
     }
     
     public func searchForBook(terms: String) async throws -> (Data, URLResponse) {
@@ -31,7 +31,7 @@ public class NetworkService {
         }
         
         let url = URL(string: "https://itunes.apple.com/search?media=ebook&term=\(encodedTerms)")!
-        await outputRegistry.track(url.absoluteString)
+        outputRegistry.track(url.absoluteString)
 
         guard useRealSession else { return dummyResponse(for: url) }
         return try await URLSession.shared.data(from: url)

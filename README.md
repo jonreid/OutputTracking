@@ -43,12 +43,12 @@ class NetworkService {
     private let outputRegistry = OutputRegistry()
     
     func fetchData(from url: String) async {
-        await outputRegistry.track(url)
+        outputRegistry.track(url)
         // ... actual network logic
     }
     
-    func trackOutput() async -> OutputLog {
-        await outputRegistry.registeredLog()
+    func trackOutput() -> OutputLog {
+        outputRegistry.registeredLog()
     }
 }
  
@@ -56,7 +56,7 @@ class NetworkService {
 @Test("Network service fetches correct URL")
 func test_fetchData_url() async throws {
     let sut = NetworkService()
-    let output = await sut.trackOutput()
+    let output = sut.trackOutput()
     
     await sut.fetchData(from: "https://api.example.com")
     
@@ -71,7 +71,7 @@ func test_fetchData_url() async throws {
 
 ### OutputRegistry
 
-An actor that manages multiple output logs and broadcasts data to all active logs.
+A thread-safe class that manages multiple output logs and broadcasts data to all active logs. Its methods are synchronous, so you can track output from sync or async code.
 
 ### OutputLog
 
@@ -80,7 +80,7 @@ A collection that captures tracked data. Each log receives all data broadcast by
 ### Usage Pattern
 
 1. Create an `OutputRegistry` in your type
-2. Call `await outputRegistry.track(data)` when interesting events happen
+2. Call `outputRegistry.track(data)` when interesting events happen
 3. Tests ask the type for an `OutputLog` before exercising the system
 4. Verify the captured data in your tests
 

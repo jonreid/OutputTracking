@@ -4,7 +4,7 @@ import Testing
 @Test("Search passes correct URL")
 func searchForBook_URL() async throws {
     let sut = NetworkService.createNull()
-    let output = await sut.trackOutput()
+    let output = sut.trackOutput()
 
     let _ = try await sut.searchForBook(terms: "two words")
 
