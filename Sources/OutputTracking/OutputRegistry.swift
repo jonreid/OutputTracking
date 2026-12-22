@@ -11,7 +11,7 @@ public final class OutputRegistry: @unchecked Sendable {
     public init() {}
 
     public func track(_ data: Any) {
-        logs.forEach { $0.add(data) }
+        lock.withLock { logs.forEach { $0.add(data) } }
     }
 
     public func registeredLog() -> OutputLog {

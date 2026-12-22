@@ -54,4 +54,19 @@ final class OutputRegistryTests: Sendable {
 
         #expect(registry.logs.count == concurrentLogCount)
     }
+
+    @Test("Log keeps every entry while other logs register")
+    func trackingDuringConcurrentRegistrations() async {
+        let registry = OutputRegistry()
+        let log = registry.registeredLog()
+
+        await withTaskGroup(of: Void.self) { group in
+            for i in 0..<concurrentLogCount {
+                group.addTask { _ = registry.registeredLog() }
+                group.addTask { registry.track(i) }
+            }
+        }
+
+        #expect(log.data.count == concurrentLogCount)
+    }
 }
