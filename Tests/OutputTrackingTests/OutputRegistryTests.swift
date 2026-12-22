@@ -12,31 +12,31 @@ final class OutputRegistryTests: Sendable {
     private let log1: OutputLog
     private let log2: OutputLog
 
-    init() async {
-        log1 = await sut.registeredLog()
-        log2 = await sut.registeredLog()
+    init() {
+        log1 = sut.registeredLog()
+        log2 = sut.registeredLog()
     }
 
-    @Test("Track data broadcasts to all logs")
-    func trackData() async throws {
-        await sut.track("Test Data")
+    @Test("Tracked data reaches every log")
+    func trackData() {
+        sut.track("Test Data")
 
         #expect(log1.data as? [String] == ["Test Data"])
         #expect(log2.data as? [String] == ["Test Data"])
     }
 
     @Test("Creating logs updates registry")
-    func createLog() async {
-        #expect(await sut.logs.count == 2)
+    func createLog() {
+        #expect(sut.logs.count == 2)
         #expect(log1.outputRegistry === sut)
         #expect(log2.outputRegistry === sut)
     }
 
     @Test("Removing logs updates registry")
-    func removeLog() async {
-        await sut.remove(log1)
+    func removeLog() {
+        sut.remove(log1)
 
-        #expect(await sut.logs.count == 1)
-        #expect(await sut.logs.first === log2)
+        #expect(sut.logs.count == 1)
+        #expect(sut.logs.first === log2)
     }
 }

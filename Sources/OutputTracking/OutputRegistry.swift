@@ -2,7 +2,7 @@
 // Copyright 2026 Jonathan M. Reid. https://github.com/jonreid/OutputTracking/blob/main/LICENSE.txt
 // SPDX-License-Identifier: MIT
 
-public actor OutputRegistry {
+public final class OutputRegistry: @unchecked Sendable {
     private(set) var logs: [OutputLog] = []
 
     public init() {}
