@@ -2,8 +2,11 @@
 // Copyright 2026 Jonathan M. Reid. https://github.com/jonreid/OutputTracking/blob/main/LICENSE.txt
 // SPDX-License-Identifier: MIT
 
+import Foundation
+
 public final class OutputRegistry: @unchecked Sendable {
     private(set) var logs: [OutputLog] = []
+    private let lock = NSLock()
 
     public init() {}
 
@@ -13,7 +16,7 @@ public final class OutputRegistry: @unchecked Sendable {
 
     public func registeredLog() -> OutputLog {
         let log = OutputLog(outputRegistry: self)
-        logs.append(log)
+        lock.withLock { logs.append(log) }
         return log
     }
 

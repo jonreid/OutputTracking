@@ -5,6 +5,8 @@
 @testable import OutputTracking
 import Testing
 
+private let concurrentLogCount = 20
+
 @MainActor
 @Suite("Output Registry Tests")
 final class OutputRegistryTests: Sendable {
@@ -38,5 +40,18 @@ final class OutputRegistryTests: Sendable {
 
         #expect(sut.logs.count == 1)
         #expect(sut.logs.first === log2)
+    }
+
+    @Test("Concurrent registrations keep every log")
+    func concurrentRegistrations() async {
+        let registry = OutputRegistry()
+
+        await withTaskGroup(of: Void.self) { group in
+            for _ in 0..<concurrentLogCount {
+                group.addTask { _ = registry.registeredLog() }
+            }
+        }
+
+        #expect(registry.logs.count == concurrentLogCount)
     }
 }
